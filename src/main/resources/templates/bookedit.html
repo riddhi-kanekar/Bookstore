@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en" xmlns:th="https://www.thymeleaf.com">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Book Store - Edit Book</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+          background-color: #f8f9fa;
+          font-family: Arial, Helvetica, sans-serif;
+        }
+
+        /* Navbar */
+        .navbar {
+          padding: 15px;
+          background: #4169E1;
+        }
+
+        .navbar-brand, .nav-link {
+          color: white !important;
+          font-weight: 600;
+        }
+
+        .nav-link:hover {
+          text-decoration: underline;
+        }
+
+        /* Container / Card */
+        .container-card {
+          max-width: 600px;
+          margin: 90px auto;
+          padding: 40px;
+          border-radius: 20px;
+          background-color: #728FCE;
+          box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+          color: white;
+          font-weight: bold;
+        }
+
+        /* Form styling */
+        .form-label {
+          font-weight: 600;
+          color: white;
+        }
+
+        .form-control {
+          border-radius: 10px;
+          padding: 10px 15px;
+          border: none;
+          outline: none;
+          box-shadow: none;
+        }
+
+        .form-control:focus {
+          border: 2px solid #4169E1;
+          box-shadow: 0 0 8px rgba(65,105,225,0.3);
+        }
+
+        .submit-btn {
+          background-color: #4169E1;
+          color: white;
+          font-weight: bold;
+          padding: 12px 30px;
+          border-radius: 18px;
+          transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+          background-color: #2e51b8;
+        }
+
+        h4 {
+          margin-bottom: 30px;
+          color: white;
+        }
+
+        @media (max-width: 576px) {
+          .container-card {
+            padding: 30px 20px;
+            margin: 50px 10px;
+          }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="#">Book Store</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="avail_books">Available Books</a></li>
+                <li class="nav-item"><a class="nav-link" href="my_books">My Books</a></li>
+            </ul>
+            <div><a class="nav-link" href="book-register">New Book Register</a></div>
+        </div>
+    </div>
+</nav>
+
+<!-- Edit Book Form -->
+<div class="container container-card">
+    <h4 class="text-center">Edit Book</h4>
+
+    <form th:action="@{/save}" method="post" th:object="${book}">
+        <input type="hidden" name="id" th:value="${book.id}"/>
+
+        <div class="mb-3">
+            <label class="form-label">Name</label>
+            <input type="text" class="form-control" name="name" th:value="${book.name}">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Author</label>
+            <input type="text" class="form-control" name="author" th:value="${book.author}">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Price</label>
+            <input type="number" class="form-control" name="price" th:value="${book.price}">
+        </div>
+
+        <div class="text-center">
+            <button type="submit" class="btn submit-btn">Update Book</button>
+        </div>
+    </form>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
